@@ -6,13 +6,11 @@ import matplotlib
 import matplotlib.pyplot as plt
 import os
 
-# PENTING: Gunakan backend 'Agg' agar tidak error GUI di server Flask
 matplotlib.use('Agg')
-
 app = Flask(__name__)
 sys.setrecursionlimit(200000)
 
-# Pastikan folder static ada untuk menyimpan gambar
+# folder static untuk menyimpan gambar
 if not os.path.exists('static'):
     os.makedirs('static')
 
@@ -22,7 +20,7 @@ HISTORY = {
     'iterative': {'x': [], 'y': []}
 }
 
-# --- FUNGSI UPDATE GRAFIK ---
+# FUNGSI UPDATE GRAFIK
 def update_graph_file():
     plt.figure(figsize=(10, 6))
     
@@ -47,9 +45,9 @@ def update_graph_file():
     plt.legend()
     plt.grid(True)
     
-    # Simpan ke folder static agar bisa diakses HTML
+    # Simpan ke folder static untuk diakses HTML
     path = os.path.join('static', 'grafik_live.png')
-    # Hapus file lama jika ada agar tidak cache
+    # Hapus file lama jika ada, agar tidak cache
     if os.path.exists(path):
         try:
             os.remove(path)
@@ -58,7 +56,7 @@ def update_graph_file():
     plt.savefig(path)
     plt.close() # Tutup plot agar memori tidak bocor
 
-# --- 1. MERGE SORT REKURSIF (DESCENDING) ---
+# 1. MERGE SORT REKURSIF (DESCENDING)
 def merge_sort_recursive(arr):
     if len(arr) > 1:
         mid = len(arr) // 2
@@ -84,7 +82,7 @@ def merge_sort_recursive(arr):
         while j < len(right_half):
             arr[k] = right_half[j]; j += 1; k += 1
 
-# --- 2. MERGE SORT ITERATIF (DESCENDING) ---
+# 2. MERGE SORT ITERATIF (DESCENDING)
 def merge_sort_iterative(arr):
     width = 1
     n = len(arr)
@@ -118,7 +116,7 @@ def merge(arr, l, m, r):
     while i < n1: arr[k] = L[i]; i += 1; k += 1
     while j < n2: arr[k] = R[j]; j += 1; k += 1
 
-# --- ROUTES ---
+# ROUTES
 @app.route('/')
 def index():
     # Reset grafik saat pertama buka (opsional)
