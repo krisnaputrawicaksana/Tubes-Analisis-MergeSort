@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Sports Leaderboard Analysis</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>E-SPORTS RANK SYSTEM</h1>
+        <p>Live Analysis: Merge Sort Recursive vs Iterative</p>
+      </header>
+
+      <main>
+        <div class="control-panel">
+          <label>Jumlah Player (Input N):</label>
+          <select id="inputSize">
+            <option value="10">10 Players</option>
+            <option value="100">100 Players</option>
+            <option value="1000">1.000 Players</option>
+            <option value="5000">5.000 Players</option>
+            <option value="10000">10.000 Players</option>
+            <option value="20000">20.000 Players</option>
+            <option value="50000">50.000 Players</option>
+          </select>
+
+          <div class="buttons">
+            <button onclick="runSort('recursive')" class="btn btn-rec">
+              RUN RECURSIVE
+            </button>
+            <button onclick="runSort('iterative')" class="btn btn-iter">
+              RUN ITERATIVE
+            </button>
+          </div>
+        </div>
+
+        <div class="results-area">
+          <div class="card">
+            <h3>Status Eksekusi</h3>
+            <div id="loading" class="hidden">Running Algorithm...</div>
+            <div id="resultInfo">
+              <p>Algoritma: <span id="resAlgo">-</span></p>
+              <p>Total Data: <span id="resSize">-</span></p>
+              <p class="time-text">
+                Waktu: <span id="resTime">0.000000</span> Detik
+              </p>
+            </div>
+            <div class="leaderboard-preview">
+              <h4>Top 5 Data (Preview)</h4>
+              <ul id="rankList">
+                <li>Menunggu input...</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card graph-card">
+            <h3>Live Performance Graph</h3>
+            <div class="img-container">
+              <img
+                id="graphImg"
+                src="{{ url_for('static', filename='grafik_live.png') }}"
+                alt="Grafik akan muncul di sini"
+                width="100%"
+              />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      async function runSort(type) {
+        const size = document.getElementById("inputSize").value;
+        const loading = document.getElementById("loading");
+
+        loading.classList.remove("hidden");
+
+        try {
+          const response = await fetch("/process", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ size: size, type: type }),
+          });
+
+          const data = await response.json();
+
+          // 1. Update Teks Hasil
+          document.getElementById("resAlgo").innerText = data.algo;
+          document.getElementById("resSize").innerText = size;
+          document.getElementById("resTime").innerText = data.time;
+
+          // 2. Update List Data
+          const rankList = document.getElementById("rankList");
+          rankList.innerHTML = "";
+          data.top_data.forEach((val, idx) => {
+            rankList.innerHTML += `<li>#${idx + 1}: ${val}</li>`;
+          });
+
+          // 3. Update Gambar Grafik (PENTING: Pakai ?t=... untuk force refresh)
+          const graphImg = document.getElementById("graphImg");
+          graphImg.src = data.graph_url + "?t=" + new Date().getTime();
+        } catch (error) {
+          console.error(error);
+          alert("Terjadi kesalahan koneksi.");
+        } finally {
+          loading.classList.add("hidden");
+        }
+      }
+    </script>
+  </body>
+</html>

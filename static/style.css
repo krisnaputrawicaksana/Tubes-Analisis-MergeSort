@@ -1,0 +1,133 @@
+/* Reset & Base */
+body {
+  background-color: #0b0c10;
+  color: #c5c6c7;
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Typography */
+h1 {
+  font-family: "Orbitron", sans-serif;
+  color: #66fcf1;
+  font-size: 2.5rem;
+  text-shadow: 0 0 10px rgba(102, 252, 241, 0.7);
+  margin-bottom: 5px;
+}
+
+/* Control Panel */
+.control-panel {
+  background: #1f2833;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #45a29e;
+  margin-bottom: 20px;
+  box-shadow: 0 0 15px rgba(69, 162, 158, 0.2);
+}
+
+select {
+  padding: 10px;
+  font-size: 1rem;
+  background: #0b0c10;
+  color: white;
+  border: 1px solid #66fcf1;
+  border-radius: 5px;
+  margin: 10px;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 15px;
+}
+.btn {
+  padding: 12px 25px;
+  font-family: "Orbitron", sans-serif;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  margin: 5px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-rec {
+  background: #ff0055;
+  color: white;
+  box-shadow: 0 0 10px #ff0055;
+}
+
+.btn-iter {
+  background: #00ff88;
+  color: #0b0c10;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* Results Area */
+.results-area {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  background: #1f2833;
+  padding: 20px;
+  border-radius: 8px;
+  border-top: 4px solid #66fcf1;
+  min-width: 250px;
+}
+
+.time-text {
+  font-size: 1.2rem;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* Leaderboard List */
+ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+li {
+  padding: 8px;
+  border-bottom: 1px solid #45a29e;
+  display: flex;
+  justify-content: space-between;
+}
+.rank {
+  color: #66fcf1;
+  font-weight: bold;
+}
+.score {
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+#loading {
+  color: #00ff88;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
